@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF7EF;
+  --color-cream-raised: #F1EBDF;
+  --color-cream-sunken: #ECE6DA;
+  --color-soft-black: #161614;
+  --color-ink: #333333;
+  --color-ink-muted: #666666;
+  --color-border: #BFBFBF;
+  --color-maroon: #6E1F4C;
+  --color-maroon-dark: #3E1F31;
+  --color-coral: #FF4733;
+  --color-coral-soft: #D98A76;
+  --color-success: #217346;
+  --color-warning: #B8860B;
+  --color-danger: #B02E1E;
+  --font-serif: 'Arvo', Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+}
+
+.dark {
+  --color-cream: #161614;
+  --color-cream-raised: #1F1F1C;
+  --color-cream-sunken: #1B1B19;
+  --color-soft-black: #FBF7EF;
+  --color-ink: #E2DACB;
+  --color-ink-muted: #9C9585;
+  --color-border: #4A453D;
+  --color-maroon: #A3457A;
+  --color-maroon-dark: #6E1F4C;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-soft-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
