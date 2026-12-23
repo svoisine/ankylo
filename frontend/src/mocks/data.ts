@@ -195,6 +195,18 @@ export const FEATURED_PLAYERS: FeaturedPlayer[] = [
   },
 ];
 
+/** Extra players for search mock — not displayed on landing, but searchable */
+export const EXTRA_SEARCHABLE_PLAYERS: PlayerIndexItem[] = [
+  { id: 'mock-player-9', first_name: 'Lamar', last_name: 'Jackson', full_name: 'Lamar Jackson', position: 'QB', team_id: null, team_abbreviation: 'BAL', headshot_url: null, status: 'active' },
+  { id: 'mock-player-10', first_name: 'Joe', last_name: 'Burrow', full_name: 'Joe Burrow', position: 'QB', team_id: null, team_abbreviation: 'CIN', headshot_url: null, status: 'active' },
+  { id: 'mock-player-11', first_name: 'Jalen', last_name: 'Hurts', full_name: 'Jalen Hurts', position: 'QB', team_id: null, team_abbreviation: 'PHI', headshot_url: null, status: 'active' },
+  { id: 'mock-player-12', first_name: 'CeeDee', last_name: 'Lamb', full_name: 'CeeDee Lamb', position: 'WR', team_id: null, team_abbreviation: 'DAL', headshot_url: null, status: 'active' },
+  { id: 'mock-player-13', first_name: 'A.J.', last_name: 'Brown', full_name: 'A.J. Brown', position: 'WR', team_id: null, team_abbreviation: 'PHI', headshot_url: null, status: 'active' },
+  { id: 'mock-player-14', first_name: 'Derrick', last_name: 'Henry', full_name: 'Derrick Henry', position: 'RB', team_id: null, team_abbreviation: 'BAL', headshot_url: null, status: 'active' },
+  { id: 'mock-player-15', first_name: 'Bijan', last_name: 'Robinson', full_name: 'Bijan Robinson', position: 'RB', team_id: null, team_abbreviation: 'ATL', headshot_url: null, status: 'active' },
+  { id: 'mock-player-16', first_name: 'Sam', last_name: 'LaPorta', full_name: 'Sam LaPorta', position: 'TE', team_id: null, team_abbreviation: 'DET', headshot_url: null, status: 'active' },
+];
+
 export const MOCK_FEATURED_RESPONSE: FeaturedPlayersResponse = {
   sport: 'nfl',
   count: FEATURED_PLAYERS.length,
@@ -360,7 +372,7 @@ export const MOCK_MAHOMES_2024_STATS_TOTALS: StatsRangeResponse = {
   display_mode: 'totals',
   games_played: 16,
   source: 'aggregates',
-  total_snap_count: null,      // Null on aggregates path (known gap)
+  total_snap_pct: null,      // Null on aggregates path (known gap)
   avg_snap_pct: null,          // Null on aggregates path (known gap)
   snap_count_warning: false,
   snap_count_warning_reason: null,
@@ -394,7 +406,7 @@ export const MOCK_JEFFERSON_2024_STATS_AVG: StatsRangeResponse = {
   display_mode: 'averages',
   games_played: 17,
   source: 'aggregates',
-  total_snap_count: null,
+  total_snap_pct: null,
   avg_snap_pct: null,
   snap_count_warning: false,
   snap_count_warning_reason: null,
@@ -464,7 +476,7 @@ export const MOCK_COMPARE_JEFFERSON_VS_KELCE: ComparePlayersResponse = {
       display_mode: 'averages',
       games_played: 48,
       source: 'game_logs',
-      total_snap_count: 2739,
+      total_snap_pct: 2739,
       avg_snap_pct: 0.8229166666666666,
       snap_count_warning: false,
       snap_count_warning_reason: null,
@@ -545,7 +557,11 @@ export const mockApi = {
 
   searchPlayers: (query: string, sport: Sport = 'nfl'): Promise<PlayerIndexItem[]> => {
     const lower = query.toLowerCase();
-    const matches = FEATURED_PLAYERS.filter(
+    const pool: PlayerIndexItem[] = [
+      ...FEATURED_PLAYERS,
+      ...EXTRA_SEARCHABLE_PLAYERS,
+    ];
+    const matches = pool.filter(
       (p) => p.full_name.toLowerCase().includes(lower)
     );
     return delay(matches.slice(0, 10));
