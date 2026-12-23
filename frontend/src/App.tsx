@@ -28,6 +28,7 @@ import Layout from './components/layout/Layout'
 import LandingPage from './pages/LandingPage'
 import ComparePlayersPage from './pages/ComparePlayersPage'
 import ComparePositionPage from './pages/ComparePositionPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
@@ -53,7 +54,7 @@ function App() {
         {/* <Route path="profile" element={<ProfilePage />} /> */}
 
         {/* Catch-all 404 */}
-        {/* <Route path="*" element={<NotFoundPage />} /> */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

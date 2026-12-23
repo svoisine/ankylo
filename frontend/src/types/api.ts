@@ -156,7 +156,7 @@ export interface FeaturedPlayer extends PlayerIndexItem {
 }
 
 export interface DataFreshnessResponse {
-    last_updated: string;
+    last_updated_at: string;
     current_week: number;
     current_season: number;
 }
