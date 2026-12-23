@@ -28,6 +28,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import type { Sport } from '../../types/api';
+import { FocusTrap } from 'focus-trap-react';
 
 interface HamburgerMenuProps {
   sport: Sport;
@@ -78,7 +79,12 @@ export default function HamburgerMenu({ sport }: HamburgerMenuProps) {
 // The overlay (backdrop + drawer) rendered through a portal so it
   // escapes the header's stacking context and layers over the page.
     const overlay = open ? (
-        <>
+        <FocusTrap
+            focusTrapOptions={{
+                clickOutsideDeactivates: true,
+                returnFocusOnDeactivate: false,
+            }}
+        >
             <div
                 onClick={() => setOpen(false)}
                 style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
@@ -137,7 +143,7 @@ export default function HamburgerMenu({ sport }: HamburgerMenuProps) {
                     </button>
                 </div>
             </aside>
-        </>
+        </FocusTrap>
     ) : null;
 
 

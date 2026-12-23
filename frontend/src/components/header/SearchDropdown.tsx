@@ -40,9 +40,25 @@ export default function SearchDropdown({
 
     return (
         <div
+            id="search-results-listbox"
             role = "listbox"
             className="absolute top-full left-0 right-0 mt-2 rounded-card border border-border bg-cream shadow-lg z-30 overflow-hidden max-h-96 overflow-y-auto"
         >
+            {/*
+                Live region for screen reader announcements. Visually hidden.
+                Announces the result count when it changes. `aria-live="polite"`
+                means the announcement waits for the user to pause (unlike
+                "assertive" which interrupts). Appropriate for search results —
+                important but not urgent.
+            */}
+            <div className="sr-only" aria-live="polite" aria-atomic="true">
+                {hasQuery && !isLoading && (
+                    items.length === 0
+                    ? `No players found for ${query.trim()}`
+                    : `${items.length} player${items.length === 1 ? '' : 's'} found`
+                )}
+            </div>
+
             {/* state 1 : empty query, no recent */}
             {!hasQuery && recent.length === 0 && (
                 <div className="px-4 py-4 text-sm text-ink-muted">

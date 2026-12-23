@@ -122,6 +122,8 @@ export default function SearchBar({ sport }: SearchBarProps) {
                     aria-label="Search players"
                     aria-autocomplete="list"
                     aria-expanded={open}
+                    aria-busy={isLoading}
+                    aria-controls="search-results-listbox"
                     className="w-full rounded-pill border border-border bg-cream pl-10 pr-4 py-2 text-sm text-soft-black placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-maroon focus:border-transparent"
                 />
             </div>
